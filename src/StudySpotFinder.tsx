@@ -69,9 +69,9 @@ const initialSpots: Spot[] = [
 type CampusEvent = { id: number; title: string; type: string; date: string; time: string; location: string; description: string; capacity: number; attendees: number; image: string }
 
 const initialEvents: CampusEvent[] = [
-  { id: 1, title: 'Focus Friday', type: 'Group study', date: 'Friday, November 27', time: '3:00 PM – 5:00 PM', location: 'Learning Commons · 2nd floor', description: 'A quiet, guided study session with dedicated focus blocks and short breaks.', capacity: 20, attendees: 14, image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85' },
-  { id: 2, title: 'Study Skills Workshop', type: 'Workshop', date: 'Monday, November 30', time: '10:00 AM – 11:30 AM', location: 'Innovation Hall · Room 204', description: 'Learn practical note-taking, time management, and exam preparation techniques.', capacity: 30, attendees: 18, image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85' },
-  { id: 3, title: 'Math Buddies Meetup', type: 'Peer study', date: 'Wednesday, December 2', time: '1:00 PM – 2:30 PM', location: 'Greenhouse Lounge · Student Center', description: 'Bring your questions and work through tricky problems with fellow students.', capacity: 12, attendees: 12, image: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85' }
+  { id: 1, title: 'Focus Friday', type: 'Group study', date: 'Friday, December 11', time: '3:00 PM – 5:00 PM', location: 'Learning Commons · 2nd floor', description: 'A quiet, guided study session with dedicated focus blocks and short breaks.', capacity: 20, attendees: 14, image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85' },
+  { id: 2, title: 'Study Skills Workshop', type: 'Workshop', date: 'Monday, December 14', time: '10:00 AM – 11:30 AM', location: 'Innovation Hall · Room 204', description: 'Learn practical note-taking, time management, and exam preparation techniques.', capacity: 30, attendees: 18, image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85' },
+  { id: 3, title: 'Math Buddies Meetup', type: 'Peer study', date: 'Wednesday, December 16', time: '1:00 PM – 2:30 PM', location: 'Greenhouse Lounge · Student Center', description: 'Bring your questions and work through tricky problems with fellow students.', capacity: 12, attendees: 12, image: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85' }
 ]
 
 function StudySpotFinder() {
@@ -81,6 +81,7 @@ function StudySpotFinder() {
   const [rsvpName, setRsvpName] = useState('')
   const [rsvpEmail, setRsvpEmail] = useState('')
   const [rsvpConfirmed, setRsvpConfirmed] = useState(false)
+  const [myRsvps, setMyRsvps] = useState<number[]>([])
   const [query, setQuery] = useState('')
   const [vibe, setVibe] = useState('Any vibe')
   const [outletsOnly, setOutletsOnly] = useState(false)
@@ -130,7 +131,8 @@ function StudySpotFinder() {
           <span>study<span className="brand-light">spot</span><span className="brand-period">.</span></span>
         </a>
         <div className={`nav-links ${mobileMenu ? 'nav-open' : ''}`}>
-          <a href="#spaces" onClick={() => setMobileMenu(false)}>Find a spot</a>\n          <a href="#events" onClick={() => setMobileMenu(false)}>Events & RSVP</a>
+          <a href="#spaces" onClick={() => setMobileMenu(false)}>Find a spot</a>
+          <a href="#events" onClick={() => setMobileMenu(false)}>Events & RSVP</a>
           <a href="#how-it-works" onClick={() => setMobileMenu(false)}>How it works</a>
           <a href="#about" onClick={() => setMobileMenu(false)}>About</a>
         </div>
@@ -169,9 +171,9 @@ function StudySpotFinder() {
         </section>
 
         <section className="stats-strip" aria-label="StudySpot highlights">
-          <div><strong>06</strong><span>SPACES TO EXPLORE</span></div>
-          <div><strong>03</strong><span>STUDY VIBES</span></div>
-          <div><strong>01</strong><span>LESS THING TO WORRY ABOUT</span></div>
+          <div><strong>{spots.length.toString().padStart(2, '0')}</strong><span>SPACES TO EXPLORE</span></div>
+          <div><strong>03</strong><span>WAYS TO FIND YOUR VIBE</span></div>
+          <div><strong>{events.length.toString().padStart(2, '0')}</strong><span>CAMPUS EVENTS</span></div>
           <p>A little less searching.<br /><em>A lot more studying.</em></p>
         </section>
 
@@ -246,7 +248,7 @@ function StudySpotFinder() {
                   <div className="event-detail"><CalendarDays size={14} /> {event.date} · {event.time}</div>
                   <div className="event-detail"><MapPin size={14} /> {event.location}</div>
                   <div className="event-footer"><span className={remaining ? 'event-seats' : 'event-full'}><UsersRound size={14} /> {remaining ? remaining + ' spots left' : 'Fully booked'}</span>
-                    <button className="reserve-button" disabled={!remaining} onClick={() => { setSelectedEvent(event); setRsvpName(''); setRsvpEmail(''); setRsvpConfirmed(false) }}>{remaining ? 'RSVP now' : 'Full'} <ArrowUpRight size={15} /></button>
+                    <button className="reserve-button" disabled={!remaining || myRsvps.includes(event.id)} onClick={() => { setSelectedEvent(event); setRsvpName(''); setRsvpEmail(''); setRsvpConfirmed(false) }}>{myRsvps.includes(event.id) ? 'You’re going' : remaining ? 'RSVP now' : 'Full'} <ArrowUpRight size={15} /></button>
                   </div>
                 </div>
               </article>
@@ -290,7 +292,7 @@ function StudySpotFinder() {
             <h2 id="rsvp-title">Count me <em>in.</em></h2>
             <p className="modal-subtitle">RSVP for {selectedEvent.title}.</p>
             <div className="booking-summary"><img src={selectedEvent.image} alt="" /><div><strong>{selectedEvent.title}</strong><span><CalendarDays size={12} /> {selectedEvent.date} · {selectedEvent.time}</span><small>{selectedEvent.location}</small></div></div>
-            <form className="booking-form" onSubmit={e => { e.preventDefault(); setEvents(current => current.map(item => item.id === selectedEvent.id ? { ...item, attendees: Math.min(item.attendees + 1, item.capacity) } : item)); setRsvpConfirmed(true) }}>
+            <form className="booking-form" onSubmit={e => { e.preventDefault(); if (myRsvps.includes(selectedEvent.id)) return; setEvents(current => current.map(item => item.id === selectedEvent.id ? { ...item, attendees: Math.min(item.attendees + 1, item.capacity) } : item)); setMyRsvps(current => [...current, selectedEvent.id]); setRsvpConfirmed(true) }}>
               <label>Your name<input required value={rsvpName} onChange={e => setRsvpName(e.target.value)} placeholder="e.g. Alex Santos" /></label>
               <label>Email address<input required type="email" value={rsvpEmail} onChange={e => setRsvpEmail(e.target.value)} placeholder="you@example.com" /></label>
               <div className="prototype-notice"><Sparkles size={15} /><span>This is a demo RSVP. No real event registration or email will be sent.</span></div>
