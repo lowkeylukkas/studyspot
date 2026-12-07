@@ -4,3 +4,50 @@
 .events-section{max-width:1200px;margin:auto;padding:15px 0 100px}.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin-top:32px}.event-card{background:#fbfaf6;border:1px solid #e0e1d8;min-width:0;transition:transform .25s,box-shadow .25s}.event-card:hover{transform:translateY(-4px);box-shadow:0 13px 30px #34452b12}.event-image-wrap{height:165px;position:relative;overflow:hidden;background:#e3e7dd}.event-image-wrap img{width:100%;height:100%;object-fit:cover}.event-type{position:absolute;top:13px;left:13px;background:#f7f6efed;color:#596b53;padding:7px 10px;font-size:9px}.event-body{padding:19px}.event-body h3{font:600 21px var(--serif);margin:0 0 8px}.event-body>p{font-size:10px;line-height:1.7;color:#858a80;min-height:35px;margin:0 0 15px}.event-detail{display:flex;align-items:center;gap:8px;font-size:9px;color:#7f887a;margin-top:9px}.event-detail svg{color:#829579;flex-shrink:0}.event-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e9e9e1;margin-top:16px;padding-top:12px}.event-seats,.event-full{display:flex;align-items:center;gap:6px;font-size:9px;color:#64815e}.event-full{color:#a16d58}.event-footer button:disabled{color:#aaa;cursor:not-allowed}
 @media(max-width:900px){.events-section{margin-left:6.5%;margin-right:6.5%}.event-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.events-section{padding:5px 0 72px;margin:0 6%}.event-grid{grid-template-columns:1fr;gap:15px}.event-image-wrap{height:185px}.event-body{padding:17px}}
+
+
+/* Final visual polish */
+:root{--green:#4e6b4c;--green-dark:#304d35;--paper:#f7f6f0;--line:#e1e3d9}
+::selection{background:#dce7d5;color:#263c2b}
+:focus-visible{outline:2px solid #78936f!important;outline-offset:3px}
+.topbar{box-shadow:0 4px 18px #25382408}
+.nav-links a{transition:color .2s}
+.nav-cta,.reserve-button,.check-filter,.empty-state button,.modal-close{transition:all .2s ease}
+.nav-cta:hover{background:#dce5d6;border-color:#c8d6c2;transform:translateY(-1px)}
+.hero-photo{box-shadow:18px 18px 0 #e4e9df}
+.hero h1{line-height:1.06}
+.stats-strip{position:relative}
+.stats-strip>div strong{font-variant-numeric:tabular-nums}
+.space-card,.event-card{border-radius:3px;overflow:hidden}
+.space-image-wrap,.event-image-wrap{background:#e5e9df}
+.space-image,.event-image-wrap img{display:block}
+.space-image-wrap:after,.event-image-wrap:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#18231936,transparent);pointer-events:none}
+.vibe-pill,.event-type{z-index:1;border:1px solid #e3e6dc}
+.space-card h3,.event-body h3{letter-spacing:-.45px}
+.card-meta,.event-detail{font-variant-numeric:tabular-nums}
+.reserve-button{border-bottom:1px solid transparent}
+.reserve-button:hover:not(:disabled){border-color:#6e8968;color:#2f4d34}
+.reserve-button:disabled{opacity:.65}
+.event-card{display:flex;flex-direction:column}
+.event-body{display:flex;flex:1;flex-direction:column}
+.event-footer{margin-top:auto;padding-top:15px}
+.event-seats,.event-full{font-variant-numeric:tabular-nums}
+.search-panel{border-radius:3px;box-shadow:0 8px 24px #283b2608}
+.search-box input:focus{outline:none}
+.booking-modal{border:1px solid #e3e5dc;border-radius:4px}
+.modal-close:hover{background:#dfe7d9;transform:rotate(90deg)}
+.booking-form input,.booking-form select{border-radius:2px;transition:border-color .2s,box-shadow .2s}
+.booking-form input:focus,.booking-form select:focus{border-color:#82977a;box-shadow:0 0 0 3px #82977a20;outline:none}
+.primary-button{border-radius:2px;letter-spacing:.015em}
+.primary-button:focus-visible,.nav-cta:focus-visible,.reserve-button:focus-visible{outline-offset:4px}
+.prototype-notice{border-left:2px solid #91a587}
+.confirmation-ticket{border:1px solid #dfe5d9;border-radius:3px}
+.directory-note{line-height:1.6}
+@media(max-width:620px){
+  .hero-photo{box-shadow:10px 10px 0 #e4e9df}
+  .stats-strip>div{min-width:0}
+  .stats-strip>div span{letter-spacing:.04em}
+  .event-body>p{min-height:0}
+  .booking-modal{border-radius:4px}
+}
+@media(hover:none){.space-card:hover,.event-card:hover{transform:none;box-shadow:none}.space-card:hover .space-image{transform:none}}
